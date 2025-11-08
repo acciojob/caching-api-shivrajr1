@@ -5,6 +5,12 @@ const resultsDiv = document.getElementById("results");
 const cache = new Map();
 
 const fetchData = async () => {
+	let cacheKey='c3a9a6b376msh528c0d78a1c317ap1759efjsn28df182c8b4f'
+	if(cache.get(cacheKey)){
+		if(Date.now()-cache.get(cacheKey).timestamp<=60*1000){
+			return cache.get(cacheKey).data
+		}
+	}
   // implement the caching here and store data in cache variable
 
   console.log("Making API call");
